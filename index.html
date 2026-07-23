@@ -75,6 +75,8 @@
             color: var(--cream);
             overflow: hidden;
             display: inline-block;
+            position: relative;
+            z-index: 2;
         }
         .loader-text span {
             display: inline-block;
@@ -128,6 +130,49 @@
             0%, 100% { transform: translate(0, 0) scale(1); }
             50% { transform: translate(30px, -30px) scale(1.1); }
         }
+
+        /* Stats counter */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 14, 26, 0.95);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        /* Brands slider */
+        .brands-track {
+            display: flex;
+            gap: 4rem;
+            animation: brandsScroll 20s linear infinite;
+        }
+        @keyframes brandsScroll {
+            to { transform: translateX(-50%); }
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -136,7 +181,8 @@
     <div class="cursor-dot hidden md:block" id="cursor-dot"></div>
 
     <div class="loader" id="loader">
-        <div class="loader-text" id="loader-text">TRAZO</div>
+        <div class="loader-bg" style="position:absolute; inset:0; background-image: url('https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1920'); background-size: cover; background-position: center; opacity: 0.3;"></div>
+        <div class="loader-text" id="loader-text">TRAZO CREATIVO</div>
     </div>
 
     <button id="dark-toggle" class="fixed top-24 right-6 z-40 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-all border border-stone-200">
@@ -185,6 +231,9 @@
         <div class="float-shape w-96 h-96 bg-coral top-20 -left-20"></div>
         <div class="float-shape w-96 h-96 bg-indigo-deep bottom-20 -right-20" style="animation-delay: 2s;"></div>
 
+        <!-- Imagen de fondo provisional -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1920'); background-size: cover; background-position: center; background-attachment: fixed;"></div>
+
         <div class="relative z-10 max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-12 items-center">
             <div data-aos="fade-right" data-aos-duration="1000">
                 <span class="inline-flex items-center gap-2 text-coral text-xs font-semibold uppercase tracking-[0.3em] mb-6 border border-coral/30 px-4 py-2 rounded-full">
@@ -209,10 +258,15 @@
 
             <div class="relative parallax-slow" data-aos="zoom-in" data-aos-duration="1200">
                 <div class="absolute -inset-8 bg-coral/20 rounded-full blur-3xl"></div>
-                <img src="img/hero-work.jpg" class="relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" alt="Trabajo destacado" onerror="this.src='https://images.unsplash.com/photo-1558655146-975737976712?q=80&w=800'">
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1200" class="relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" alt="Trabajo destacado - Trazo Creativo">
+                <!-- Badge 500+ -->
                 <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-2xl hidden md:block" data-aos="zoom-in" data-aos-delay="500">
                     <p class="font-serif text-3xl font-semibold text-coral">500+</p>
                     <p class="text-stone-500 text-xs uppercase tracking-widest">Piezas creadas</p>
+                </div>
+                <!-- Badge adicional -->
+                <div class="absolute -top-6 -right-6 bg-coral text-white p-4 rounded-full shadow-2xl hidden md:block animate-pulse" data-aos="zoom-in" data-aos-delay="700">
+                    <i class="fas fa-sparkles text-xl"></i>
                 </div>
             </div>
         </div>
@@ -236,8 +290,28 @@
         </div>
     </section>
 
+    <!-- Brands / Confían en nosotros -->
+    <section class="py-16 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-8 text-center">
+            <p class="text-coral text-xs font-semibold uppercase tracking-[0.3em]">Han confiado en nosotros</p>
+        </div>
+        <div class="brands-track opacity-60">
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">CAFÉ AURORA</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">TECH CORP</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">ESTUDIO NÓMADA</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">BISTRO 23</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">MAREA ALTA</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">CAFETÍN</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">CAFÉ AURORA</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">TECH CORP</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">ESTUDIO NÓMADA</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">BISTRO 23</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">MAREA ALTA</span>
+            <span class="font-serif text-3xl font-bold text-stone-400 whitespace-nowrap">CAFETÍN</span>
+        </div>
+    </section>
+
     <!-- Proceso -->
-    <section id="proceso" class="py-24 bg-[#fdfaf3]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-20" data-aos="fade-up">
                 <span class="text-coral text-xs font-semibold uppercase tracking-[0.3em]">Cómo Trabajamos</span>
@@ -330,6 +404,89 @@
                             <p class="text-sm opacity-80">Merchandising total para evento empresarial.</p>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative" data-aos="fade-right">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-coral rounded-2xl"></div>
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800" class="relative z-10 w-full h-[550px] object-cover rounded-2xl" alt="Fundadora de Trazo Creativo">
+                <div class="absolute -bottom-6 -right-6 bg-coral text-white p-6 rounded-2xl shadow-xl z-20 hidden md:block" data-aos="zoom-in" data-aos-delay="400">
+                    <p class="font-serif text-3xl font-semibold">5+ años</p>
+                    <p class="text-white/80 text-xs uppercase tracking-widest">de experiencia</p>
+                </div>
+            </div>
+
+            <div class="space-y-6" data-aos="fade-left">
+                <span class="text-coral text-xs font-semibold uppercase tracking-[0.3em]">Conoce a la fundadora</span>
+                <h2 class="font-serif text-5xl md:text-6xl font-semibold text-indigo-deep leading-tight">
+                    La artista detrás <br><span class="italic">del trazo</span>
+                </h2>
+                <div class="w-16 h-0.5 bg-coral"></div>
+                <p class="text-stone-600 leading-relaxed">
+                    Soy diseñadora gráfica apaixonada por transformar ideas en objetos tangibles. Cada pieza que sale de mi taller lleva un pedazo de mi creatividad y un compromiso absoluto con la calidad.
+                </p>
+                <p class="text-stone-600 leading-relaxed">
+                    Mi filosofía es simple: <em class="text-indigo-deep font-medium">"El diseño no es solo cómo se ve, sino cómo se siente al tocarlo, usarlo y vivirlo".</em> Por eso cada producto pasa por un proceso artesanal cuidado al milímetro.
+                </p>
+
+                <div class="grid grid-cols-2 gap-6 pt-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-palette text-coral mt-1 text-xl"></i>
+                        <div>
+                            <p class="font-semibold text-indigo-deep text-sm">Diseño Único</p>
+                            <p class="text-stone-500 text-xs">Cada pieza es exclusiva</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-hand-holding-heart text-coral mt-1 text-xl"></i>
+                        <div>
+                            <p class="font-semibold text-indigo-deep text-sm">Hecho a Mano</p>
+                            <p class="text-stone-500 text-xs">Atención al detalle</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-leaf text-coral mt-1 text-xl"></i>
+                        <div>
+                            <p class="font-semibold text-indigo-deep text-sm">Materiales Premium</p>
+                            <p class="text-stone-500 text-xs">Calidad garantizada</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-truck text-coral mt-1 text-xl"></i>
+                        <div>
+                            <p class="font-semibold text-indigo-deep text-sm">Envío Nacional</p>
+                            <p class="text-stone-500 text-xs">A toda la república</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas Animadas -->
+    <section class="py-20 bg-indigo-deep text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="500">0</p>
+                    <p class="text-xs uppercase tracking-widest text-white/70">Piezas Creadas</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="150">0</p>
+                    <p class="text-xs uppercase tracking-widest text-white/70">Clientes Felices</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="5">0</p>
+                    <p class="text-xs uppercase tracking-widest text-white/70">Años Experiencia</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="98">0</p>
+                    <p class="text-xs uppercase tracking-widest text-white/70">% Satisfacción</p>
                 </div>
             </div>
         </div>
@@ -522,6 +679,12 @@
             </div>
         </div>
     </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Vista ampliada">
+    </div>
 
     <!-- Footer -->
     <footer class="py-12 bg-stone-900 text-stone-400">
