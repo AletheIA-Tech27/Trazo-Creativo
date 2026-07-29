@@ -176,22 +176,25 @@
     </style>
 </head>
 <body class="antialiased">
-
+    <!-- Custom Cursor Elements -->
     <div class="cursor hidden md:block" id="cursor"></div>
     <div class="cursor-dot hidden md:block" id="cursor-dot"></div>
 
+    <!-- Page Loader -->
     <div class="loader" id="loader">
         <div class="loader-bg" style="position:absolute; inset:0; background-image: url('https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1920'); background-size: cover; background-position: center; opacity: 0.3;"></div>
         <div class="loader-text" id="loader-text">TRAZO CREATIVO</div>
     </div>
 
+    <!-- Dark Mode Toggle -->
     <button id="dark-toggle" class="fixed top-24 right-6 z-40 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-all border border-stone-200">
         <i class="fas fa-moon text-indigo-deep"></i>
     </button>
 
-    <!-- Navbar -->
+    <!-- ========== NAVBAR ========== -->
     <nav class="fixed w-full z-50 bg-[#fdfaf3]/85 backdrop-blur-md border-b border-stone-200/50">
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <!-- Logo -->
             <div class="flex items-center gap-3">
                 <img src="img/logo-personal.png" class="w-10 h-10 object-contain" alt="Logo Trazo Creativo" onerror="this.style.display='none'">
                 <div>
@@ -200,6 +203,7 @@
                 </div>
             </div>
 
+            <!-- Desktop Navigation -->
             <div class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <a href="#inicio" class="hover:text-coral transition-colors">Inicio</a>
                 <a href="#proceso" class="hover:text-coral transition-colors">Proceso</a>
@@ -211,30 +215,35 @@
                 </a>
             </div>
 
+            <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" class="md:hidden text-2xl text-indigo-deep">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-
-        <div id="mobile-menu" class="hidden md:hidden bg-[#fdfaf3] border-t border-stone-200 px-6 py-6 space-y-4 flex flex-col text-center text-sm font-medium">
-            <a href="#inicio" class="py-2">Inicio</a>
-            <a href="#proceso" class="py-2">Proceso</a>
-            <a href="#portafolio" class="py-2">Portafolio</a>
-            <a href="#productos" class="py-2">Productos</a>
-            <a href="#faq" class="py-2">FAQ</a>
-            <a href="#contacto" class="py-2 text-coral font-semibold">Cotizar</a>
-        </div>
     </nav>
 
-    <!-- Hero -->
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#fdfaf3] border-t border-stone-200 px-6 py-6 space-y-4 flex flex-col text-center text-sm font-medium">
+        <a href="#inicio" class="py-2">Inicio</a>
+        <a href="#proceso" class="py-2">Proceso</a>
+        <a href="#portafolio" class="py-2">Portafolio</a>
+        <a href="#productos" class="py-2">Productos</a>
+        <a href="#faq" class="py-2">FAQ</a>
+        <a href="#contacto" class="py-2 text-coral font-semibold">Cotizar</a>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
     <section id="inicio" class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <!-- Floating Shapes -->
         <div class="float-shape w-96 h-96 bg-coral top-20 -left-20"></div>
         <div class="float-shape w-96 h-96 bg-indigo-deep bottom-20 -right-20" style="animation-delay: 2s;"></div>
 
-        <!-- Imagen de fondo provisional -->
+        <!-- Background Image -->
         <div class="absolute inset-0 opacity-10" style="background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1920'); background-size: cover; background-position: center; background-attachment: fixed;"></div>
 
+        <!-- Content -->
         <div class="relative z-10 max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Side: Text Content -->
             <div data-aos="fade-right" data-aos-duration="1000">
                 <span class="inline-flex items-center gap-2 text-coral text-xs font-semibold uppercase tracking-[0.3em] mb-6 border border-coral/30 px-4 py-2 rounded-full">
                     <span class="w-2 h-2 bg-coral rounded-full animate-pulse"></span>
@@ -256,6 +265,7 @@
                 </div>
             </div>
 
+            <!-- Right Side: Image -->
             <div class="relative parallax-slow" data-aos="zoom-in" data-aos-duration="1200">
                 <div class="absolute -inset-8 bg-coral/20 rounded-full blur-3xl"></div>
                 <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1200" class="relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" alt="Trabajo destacado - Trazo Creativo">
@@ -272,7 +282,7 @@
         </div>
     </section>
 
-    <!-- Marquee -->
+    <!-- ========== MARQUEE SECTION ========== -->
     <section class="py-12 bg-indigo-deep overflow-hidden">
         <div class="marquee">
             <div class="marquee-track text-white text-2xl font-serif font-semibold uppercase tracking-wider">
@@ -290,7 +300,7 @@
         </div>
     </section>
 
-    <!-- Brands / Confían en nosotros -->
+    <!-- ========== BRANDS SECTION ========== -->
     <section class="py-16 bg-white overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 mb-8 text-center">
             <p class="text-coral text-xs font-semibold uppercase tracking-[0.3em]">Han confiado en nosotros</p>
@@ -311,7 +321,8 @@
         </div>
     </section>
 
-    <!-- Proceso -->
+    <!-- ========== PROCESS SECTION ========== -->
+    <section class="py-24">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-20" data-aos="fade-up">
                 <span class="text-coral text-xs font-semibold uppercase tracking-[0.3em]">Cómo Trabajamos</span>
@@ -322,21 +333,28 @@
             </div>
 
             <div class="grid md:grid-cols-4 gap-8">
+                <!-- Step 1: Briefing -->
                 <div class="text-center" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-20 h-20 mx-auto mb-6 bg-coral/10 rounded-full flex items-center justify-center text-coral text-2xl font-serif font-semibold">01</div>
                     <h3 class="font-serif text-xl font-semibold mb-3 text-indigo-deep">Briefing</h3>
                     <p class="text-stone-600 text-sm leading-relaxed">Escuchamos tu visión y definimos objetivos del proyecto.</p>
                 </div>
+
+                <!-- Step 2: Sketch -->
                 <div class="text-center" data-aos="fade-up" data-aos-delay="200">
                     <div class="w-20 h-20 mx-auto mb-6 bg-coral/10 rounded-full flex items-center justify-center text-coral text-2xl font-serif font-semibold">02</div>
                     <h3 class="font-serif text-xl font-semibold mb-3 text-indigo-deep">Boceto</h3>
                     <p class="text-stone-600 text-sm leading-relaxed">Creamos propuestas visuales únicas desde cero.</p>
                 </div>
+
+                <!-- Step 3: Approval -->
                 <div class="text-center" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-20 h-20 mx-auto mb-6 bg-coral/10 rounded-full flex items-center justify-center text-coral text-2xl font-serif font-semibold">03</div>
                     <h3 class="font-serif text-xl font-semibold mb-3 text-indigo-deep">Aprobación</h3>
                     <p class="text-stone-600 text-sm leading-relaxed">Refinamos detalles hasta que el diseño sea perfecto.</p>
                 </div>
+
+                <!-- Step 4: Production -->
                 <div class="text-center" data-aos="fade-up" data-aos-delay="400">
                     <div class="w-20 h-20 mx-auto mb-6 bg-coral/10 rounded-full flex items-center justify-center text-coral text-2xl font-serif font-semibold">04</div>
                     <h3 class="font-serif text-xl font-semibold mb-3 text-indigo-deep">Producción</h3>
@@ -346,7 +364,7 @@
         </div>
     </section>
 
-    <!-- Portafolio -->
+    <!-- ========== PORTFOLIO SECTION ========== -->
     <section id="portafolio" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
@@ -362,6 +380,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1: Mugs -->
                 <div class="project-card group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
                     <div class="relative overflow-hidden rounded-3xl aspect-[4/5]">
                         <img src="img/work1.jpg" class="project-image w-full h-full object-cover transition-transform duration-700" alt="Tazas personalizadas" onerror="this.src='https://images.unsplash.com/photo-1626785774573-477a68767566?q=80&w=800'">
@@ -373,6 +392,7 @@
                     </div>
                 </div>
 
+                <!-- Project 2: T-shirts -->
                 <div class="project-card group cursor-pointer md:mt-16" data-aos="fade-up" data-aos-delay="200">
                     <div class="relative overflow-hidden rounded-3xl aspect-[4/5]">
                         <img src="img/work2.jpg" class="project-image w-full h-full object-cover transition-transform duration-700" alt="Playeras exclusivas" onerror="this.src='https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800'">
@@ -384,6 +404,7 @@
                     </div>
                 </div>
 
+                <!-- Project 3: Thermoses -->
                 <div class="project-card group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
                     <div class="relative overflow-hidden rounded-3xl aspect-[4/5]">
                         <img src="img/work3.jpg" class="project-image w-full h-full object-cover transition-transform duration-700" alt="Termos personalizados" onerror="this.src='https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=800'">
@@ -395,6 +416,7 @@
                     </div>
                 </div>
 
+                <!-- Project 4: Merchandising -->
                 <div class="project-card group cursor-pointer md:mt-16" data-aos="fade-up" data-aos-delay="400">
                     <div class="relative overflow-hidden rounded-3xl aspect-[4/5]">
                         <img src="img/work4.jpg" class="project-image w-full h-full object-cover transition-transform duration-700" alt="Merchandising" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a1f365ca1?q=80&w=800'">
@@ -409,9 +431,10 @@
         </div>
     </section>
 
-    <!-- Sobre Mí -->
+    <!-- ========== ABOUT ME SECTION ========== -->
     <section id="sobre-mi" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <!-- Image Side -->
             <div class="relative" data-aos="fade-right">
                 <div class="absolute -top-4 -left-4 w-full h-full border-2 border-coral rounded-2xl"></div>
                 <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800" class="relative z-10 w-full h-[550px] object-cover rounded-2xl" alt="Fundadora de Trazo Creativo">
@@ -421,6 +444,7 @@
                 </div>
             </div>
 
+            <!-- Text Side -->
             <div class="space-y-6" data-aos="fade-left">
                 <span class="text-coral text-xs font-semibold uppercase tracking-[0.3em]">Conoce a la fundadora</span>
                 <h2 class="font-serif text-5xl md:text-6xl font-semibold text-indigo-deep leading-tight">
@@ -434,7 +458,9 @@
                     Mi filosofía es simple: <em class="text-indigo-deep font-medium">"El diseño no es solo cómo se ve, sino cómo se siente al tocarlo, usarlo y vivirlo".</em> Por eso cada producto pasa por un proceso artesanal cuidado al milímetro.
                 </p>
 
+                <!-- Features Grid -->
                 <div class="grid grid-cols-2 gap-6 pt-4">
+                    <!-- Unique Design -->
                     <div class="flex items-start gap-3">
                         <i class="fas fa-palette text-coral mt-1 text-xl"></i>
                         <div>
@@ -442,6 +468,8 @@
                             <p class="text-stone-500 text-xs">Cada pieza es exclusiva</p>
                         </div>
                     </div>
+
+                    <!-- Handmade -->
                     <div class="flex items-start gap-3">
                         <i class="fas fa-hand-holding-heart text-coral mt-1 text-xl"></i>
                         <div>
@@ -449,6 +477,8 @@
                             <p class="text-stone-500 text-xs">Atención al detalle</p>
                         </div>
                     </div>
+
+                    <!-- Premium Materials -->
                     <div class="flex items-start gap-3">
                         <i class="fas fa-leaf text-coral mt-1 text-xl"></i>
                         <div>
@@ -456,6 +486,8 @@
                             <p class="text-stone-500 text-xs">Calidad garantizada</p>
                         </div>
                     </div>
+
+                    <!-- National Shipping -->
                     <div class="flex items-start gap-3">
                         <i class="fas fa-truck text-coral mt-1 text-xl"></i>
                         <div>
@@ -468,22 +500,29 @@
         </div>
     </section>
 
-    <!-- Estadísticas Animadas -->
+    <!-- ========== STATS SECTION ========== -->
     <section class="py-20 bg-indigo-deep text-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <!-- Pieces Created -->
                 <div data-aos="fade-up" data-aos-delay="100">
                     <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="500">0</p>
                     <p class="text-xs uppercase tracking-widest text-white/70">Piezas Creadas</p>
                 </div>
+
+                <!-- Happy Clients -->
                 <div data-aos="fade-up" data-aos-delay="200">
                     <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="150">0</p>
                     <p class="text-xs uppercase tracking-widest text-white/70">Clientes Felices</p>
                 </div>
+
+                <!-- Years Experience -->
                 <div data-aos="fade-up" data-aos-delay="300">
                     <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="5">0</p>
                     <p class="text-xs uppercase tracking-widest text-white/70">Años Experiencia</p>
                 </div>
+
+                <!-- Satisfaction Rate -->
                 <div data-aos="fade-up" data-aos-delay="400">
                     <p class="stat-number font-serif text-6xl font-bold text-coral mb-2" data-target="98">0</p>
                     <p class="text-xs uppercase tracking-widest text-white/70">% Satisfacción</p>
@@ -492,7 +531,7 @@
         </div>
     </section>
 
-    <!-- Catálogo con Filtro -->
+    <!-- ========== PRODUCTS SECTION ========== -->
     <section id="productos" class="py-24 bg-[#fdfaf3]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-12" data-aos="fade-up">
@@ -503,6 +542,7 @@
                 <p class="text-stone-600 max-w-xl mx-auto">Explora las categorías. Cada pieza puede personalizarse al 100%.</p>
             </div>
 
+            <!-- Filter Buttons -->
             <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
                 <button class="filter-btn active bg-indigo-deep text-white px-6 py-2 rounded-full text-sm font-medium transition-all" data-filter="all">Todos</button>
                 <button class="filter-btn bg-white text-stone-700 px-6 py-2 rounded-full text-sm font-medium transition-all border border-stone-200" data-filter="textil">Textil</button>
@@ -510,7 +550,9 @@
                 <button class="filter-btn bg-white text-stone-700 px-6 py-2 rounded-full text-sm font-medium transition-all border border-stone-200" data-filter="hogar">Hogar</button>
             </div>
 
+            <!-- Products Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid">
+                <!-- Premium T-shirts -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="textil" data-aos="fade-up">
                     <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600" class="w-full aspect-square object-cover" alt="Playera">
                     <div class="p-5">
@@ -520,6 +562,7 @@
                     </div>
                 </div>
 
+                <!-- Hoodies -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="textil" data-aos="fade-up" data-aos-delay="100">
                     <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600" class="w-full aspect-square object-cover" alt="Sudadera">
                     <div class="p-5">
@@ -529,6 +572,7 @@
                     </div>
                 </div>
 
+                <!-- Engraved Thermoses -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="accesorios" data-aos="fade-up" data-aos-delay="200">
                     <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=600" class="w-full aspect-square object-cover" alt="Termo">
                     <div class="p-5">
@@ -538,6 +582,7 @@
                     </div>
                 </div>
 
+                <!-- Ceramic Mugs -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="hogar" data-aos="fade-up" data-aos-delay="300">
                     <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?q=80&w=600" class="w-full aspect-square object-cover" alt="Taza">
                     <div class="p-5">
@@ -547,6 +592,7 @@
                     </div>
                 </div>
 
+                <!-- Backpacks -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="accesorios" data-aos="fade-up">
                     <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600" class="w-full aspect-square object-cover" alt="Mochila">
                     <div class="p-5">
@@ -556,6 +602,7 @@
                     </div>
                 </div>
 
+                <!-- Decorative Pillows -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="hogar" data-aos="fade-up" data-aos-delay="100">
                     <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=600" class="w-full aspect-square object-cover" alt="Cojín">
                     <div class="p-5">
@@ -565,6 +612,7 @@
                     </div>
                 </div>
 
+                <!-- Embroidered Caps -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="textil" data-aos="fade-up" data-aos-delay="200">
                     <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?q=80&w=600" class="w-full aspect-square object-cover" alt="Gorra">
                     <div class="p-5">
@@ -574,6 +622,7 @@
                     </div>
                 </div>
 
+                <!-- Water Bottles -->
                 <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="hogar" data-aos="fade-up" data-aos-delay="300">
                     <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600" class="w-full aspect-square object-cover" alt="Botella">
                     <div class="p-5">
@@ -586,7 +635,7 @@
         </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- ========== FAQ SECTION ========== -->
     <section id="faq" class="py-24 bg-white">
         <div class="max-w-3xl mx-auto px-6">
             <div class="text-center mb-16" data-aos="fade-up">
@@ -597,6 +646,7 @@
             </div>
 
             <div class="space-y-4">
+                <!-- Question 1: Delivery Time -->
                 <div class="faq-item border-b border-stone-200 pb-4" data-aos="fade-up">
                     <button class="faq-toggle w-full flex justify-between items-center py-4 text-left">
                         <span class="font-serif text-lg font-semibold text-indigo-deep">¿Cuánto tarda un pedido personalizado?</span>
@@ -607,6 +657,7 @@
                     </div>
                 </div>
 
+                <!-- Question 2: Minimum Order -->
                 <div class="faq-item border-b border-stone-200 pb-4" data-aos="fade-up" data-aos-delay="100">
                     <button class="faq-toggle w-full flex justify-between items-center py-4 text-left">
                         <span class="font-serif text-lg font-semibold text-indigo-deep">¿Cuál es el pedido mínimo?</span>
@@ -617,6 +668,7 @@
                     </div>
                 </div>
 
+                <!-- Question 3: Sample Viewing -->
                 <div class="faq-item border-b border-stone-200 pb-4" data-aos="fade-up" data-aos-delay="200">
                     <button class="faq-toggle w-full flex justify-between items-center py-4 text-left">
                         <span class="font-serif text-lg font-semibold text-indigo-deep">¿Puedo ver una muestra antes?</span>
@@ -627,6 +679,7 @@
                     </div>
                 </div>
 
+                <!-- Question 4: Payment Methods -->
                 <div class="faq-item border-b border-stone-200 pb-4" data-aos="fade-up" data-aos-delay="300">
                     <button class="faq-toggle w-full flex justify-between items-center py-4 text-left">
                         <span class="font-serif text-lg font-semibold text-indigo-deep">¿Qué métodos de pago aceptan?</span>
@@ -640,8 +693,9 @@
         </div>
     </section>
 
-    <!-- Contacto -->
+    <!-- ========== CONTACT SECTION ========== -->
     <section id="contacto" class="py-24 bg-indigo-deep text-white relative overflow-hidden">
+        <!-- Floating Shape -->
         <div class="float-shape w-96 h-96 bg-coral opacity-20 top-0 right-0"></div>
 
         <div class="max-w-4xl mx-auto px-6 text-center relative z-10" data-aos="zoom-in">
@@ -653,6 +707,7 @@
                 Cuéntanos tu idea. Cotización sin compromiso y respuesta en menos de 24 hrs.
             </p>
 
+            <!-- WhatsApp Button -->
             <a href="https://wa.me/525541419137?text=Hola!%20Vengo%20de%20la%20web%20de%20Trazo%20Creativo%20y%20me%20gustaría%20solicitar%20una%20cotización%20para%20un%20producto%20personalizado."
                target="_blank"
                class="magnetic inline-flex items-center gap-3 bg-coral text-white px-12 py-6 rounded-full font-bold text-lg hover:bg-terracotta transition-all transform hover:scale-105 shadow-2xl">
@@ -660,17 +715,23 @@
                 Iniciar Proyecto
             </a>
 
+            <!-- Contact Info Grid -->
             <div class="grid md:grid-cols-3 gap-8 mt-20 pt-16 border-t border-white/10">
+                <!-- Email -->
                 <div>
                     <i class="fas fa-envelope text-2xl text-coral mb-3"></i>
                     <p class="text-xs uppercase tracking-widest text-white/50 mb-1">Email</p>
                     <p class="font-medium">hola@trazocreativo.com</p>
                 </div>
+
+                <!-- Phone -->
                 <div>
                     <i class="fas fa-phone text-2xl text-coral mb-3"></i>
                     <p class="text-xs uppercase tracking-widest text-white/50 mb-1">Teléfono</p>
                     <p class="font-medium">+52 55 4141 9137</p>
                 </div>
+
+                <!-- Location -->
                 <div>
                     <i class="fas fa-map-marker-alt text-2xl text-coral mb-3"></i>
                     <p class="text-xs uppercase tracking-widest text-white/50 mb-1">Estudio</p>
@@ -680,20 +741,25 @@
         </div>
     </section>
 
-    <!-- Lightbox Modal -->
+    <!-- ========== LIGHTBOX MODAL ========== -->
     <div id="lightbox" class="lightbox">
         <span class="lightbox-close" id="lightbox-close">&times;</span>
         <img id="lightbox-img" src="" alt="Vista ampliada">
     </div>
 
-    <!-- Footer -->
+    <!-- ========== FOOTER ========== -->
     <footer class="py-12 bg-stone-900 text-stone-400">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <!-- Logo and Brand -->
             <div class="flex items-center gap-3">
                 <img src="img/logo-personal.png" class="w-8 h-8 object-contain" alt="Logo" onerror="this.style.display='none'">
                 <p class="font-serif text-white font-semibold">Trazo Creativo</p>
             </div>
+
+            <!-- Copyright -->
             <p class="text-sm">&copy; 2026 Trazo Creativo Studio. AletheIA.</p>
+
+            <!-- Social Icons -->
             <div class="flex gap-4 text-xl">
                 <a href="#" class="hover:text-coral transition"><i class="fab fa-instagram"></i></a>
                 <a href="#" class="hover:text-coral transition"><i class="fab fa-behance"></i></a>
@@ -702,6 +768,7 @@
         </div>
     </footer>
 
+    <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>

@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Loader
     const loader = document.getElementById('loader');
     const loaderText = document.getElementById('loader-text');
-    const word = 'TRAZO';
+    const word = 'TRAZO CREATIVO';
     loaderText.innerHTML = word.split('').map((char, i) =>
         `<span style="animation-delay: ${i * 0.1}s">${char}</span>`
     ).join('');
@@ -142,5 +142,56 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.parallax-slow').forEach(el => {
             el.style.transform = `translateY(${scrolled * 0.1}px)`;
         });
+    });
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    if (lightbox && lightboxImg) {
+        document.querySelectorAll('.project-card img, .product-card img').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose?.addEventListener('click', () => lightbox.classList.remove('active'));
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.classList.remove('active');
+        });
+    }
+
+    // Animated Stats Counter
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let statsAnimated = false;
+
+    const animateStats = () => {
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.dataset.target, 10);
+            let current = 0;
+            const increment = Math.ceil(target / 40);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    stat.textContent = target + (stat.dataset.target === '98' ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    stat.textContent = current;
+                }
+            }, 30);
+        });
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!statsAnimated && statNumbers.length > 0) {
+            const rect = statNumbers[0].getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                animateStats();
+                statsAnimated = true;
+            }
+        }
     });
 });
